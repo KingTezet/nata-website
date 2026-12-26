@@ -80,9 +80,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           <p className="mt-1 text-[13px] text-subtle">Penyimpanan: {mode === "supabase" ? "Supabase" : "File lokal (data/products.json)"}</p>
         </div>
         <div className="flex items-center gap-2">
-          <Link href="/" className="inline-flex min-h-10 items-center rounded-full px-4 text-sm text-subtle hover:bg-white">
+          <a href="/" className="inline-flex min-h-10 items-center rounded-full px-4 text-sm text-subtle hover:bg-white">
             Lihat situs
-          </Link>
+          </a>
           <form action={logoutAction}>
             <button type="submit" className="min-h-10 rounded-full bg-white px-4 text-sm font-medium hover:bg-white/70">
               Keluar

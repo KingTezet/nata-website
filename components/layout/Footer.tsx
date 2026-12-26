@@ -1,11 +1,10 @@
-import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { WHATSAPP_BASE_URL } from "@/config/whatsapp";
 
 export function Footer({ variant = "home" }: { variant?: "home" | "code" }) {
   const links = [
     { label: "Home", href: "/" },
-    { label: "NATA Products", href: "/#products" },
+    { label: "NATA Products", href: "/#produk" },
     { label: "NATAcode", href: "/code" },
   ];
 
@@ -22,9 +21,9 @@ export function Footer({ variant = "home" }: { variant?: "home" | "code" }) {
           <ul className="grid grid-cols-2 gap-x-10 gap-y-1 text-[15px] sm:flex sm:gap-x-8">
             {links.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="inline-flex min-h-11 items-center text-subtle transition-colors hover:text-fg">
+                <a href={l.href} className="inline-flex min-h-11 items-center text-subtle transition-colors hover:text-fg">
                   {l.label}
-                </Link>
+                </a>
               </li>
             ))}
             <li>

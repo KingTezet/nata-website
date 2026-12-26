@@ -8,7 +8,12 @@ export const siteConfig = {
   description:
     "NATA menghadirkan digital products dan solusi praktis untuk membantu produktivitas, aktivitas, dan kebutuhan teknologi.",
   /** URL produksi (opsional). Diatur lewat env NEXT_PUBLIC_SITE_URL. */
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL && !process.env.NEXT_PUBLIC_SITE_URL.includes("localhost")
+      ? process.env.NEXT_PUBLIC_SITE_URL
+      : process.env.NODE_ENV === "production"
+        ? "https://www.heynata.my.id"
+        : "http://localhost:3000",
   /**
    * Social links — isi HANYA jika URL sudah ada. Array kosong = tidak ditampilkan.
    * Contoh: { label: "Instagram", href: "https://instagram.com/akunkamu" }

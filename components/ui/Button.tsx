@@ -36,7 +36,7 @@ export function ButtonLink({
       </a>
     );
   }
-  if (href.startsWith("#")) {
+  if (href.startsWith("#") || href === "/") {
     return (
       <a href={href} className={cls} {...rest}>
         {children}

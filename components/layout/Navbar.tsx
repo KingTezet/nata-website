@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
@@ -11,9 +10,9 @@ type NavLink = { label: string; href: string };
 const variants = {
   home: {
     links: [
-      { label: "Produk", href: "/#products" },
+      { label: "Produk", href: "/#produk" },
       { label: "NATAcode", href: "/code" },
-      { label: "Tentang", href: "/#about" },
+      { label: "FAQ", href: "/#faq" },
     ] as NavLink[],
     cta: { label: "Butuh bantuan tugas?", href: "/code" },
   },
@@ -56,12 +55,12 @@ export function Navbar({ variant }: { variant: "home" | "code" }) {
       )}
     >
       <nav aria-label="Navigasi utama" className="container-x flex h-14 items-center justify-between md:h-16">
-        <Link href={variant === "code" ? "/code" : "/"} className="flex items-baseline gap-2 py-2" aria-label={variant === "code" ? "NATAcode — A service by NATA" : "NATA — Beranda"}>
+        <a href={variant === "code" ? "/code" : "/"} className="flex items-baseline gap-2 py-2" aria-label={variant === "code" ? "NATAcode — A service by NATA" : "NATA — Beranda"}>
           <span className="text-xl font-semibold tracking-tight">NATA.</span>
           {variant === "code" && (
             <span className="text-sm font-medium tracking-wide text-subtle">/ CODE</span>
           )}
-        </Link>
+        </a>
 
         <ul className="hidden items-center gap-1 md:flex">
           {links.map((l) => (
