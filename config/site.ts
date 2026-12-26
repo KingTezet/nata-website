@@ -7,9 +7,9 @@ export const siteConfig = {
   tagline: "Digital products & practical solutions.",
   description:
     "NATA menghadirkan digital products dan solusi praktis untuk membantu produktivitas, aktivitas, dan kebutuhan teknologi.",
-  /** URL produksi (opsional). Diatur lewat env NEXT_PUBLIC_SITE_URL. */
+  /** Domain resmi. Env NEXT_PUBLIC_SITE_URL hanya dipakai kalau bukan localhost atau *.vercel.app. */
   url:
-    process.env.NEXT_PUBLIC_SITE_URL && !process.env.NEXT_PUBLIC_SITE_URL.includes("localhost")
+    process.env.NEXT_PUBLIC_SITE_URL && !/localhost|\.vercel\.app/.test(process.env.NEXT_PUBLIC_SITE_URL)
       ? process.env.NEXT_PUBLIC_SITE_URL
       : process.env.NODE_ENV === "production"
         ? "https://www.heynata.my.id"
